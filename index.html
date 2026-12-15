@@ -406,6 +406,8 @@
                 if (data.status === "success") {
                     allEntries = (data.entries || []).reverse();
                     renderEntries();
+                } else {
+                    document.getElementById('entriesLoading').textContent = 'Google Sheet માંથી ડેટા લાવવામાં મુશ્કેલી આવી.';
                 }
             } catch (err) {
                 console.error("Sheet load error:", err);
