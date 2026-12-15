@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સંતકૃપા વિદ્યાલય - વાર્ષિક ઉત્સવ પ્રોગ્રામ નોંધણી ફોર્મ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Gujarati & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- ટોચનું હેડર -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-4xl mx-auto px-4 py-4 sm:py-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            સંતકૃપા વિદ્યાલય - વાર્ષિક ઉત્સવ પ્રોગ્રામ નોંધણી ફોર્મ
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            શિક્ષકો માટે સાંસ્કૃતિક કાર્યક્રમની વિગતો ભરવા માટેનું ફોર્મ
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- નેવિગેશન ટેબ્સ -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex rounded-xl bg-slate-100 p-1 w-full sm:w-auto">
+                    <button id="tabFormBtn" onclick="switchTab('form')" class="flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg bg-white text-indigo-700 shadow-xs transition-all cursor-pointer">
+                        📝 ફોર્મ ભરો
+                    </button>
+                    <button id="tabAdminBtn" onclick="switchTab('admin')" class="flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>📋 સબમિટ થયેલ એન્ટ્રીઓ જુઓ (Admin)</span>
+                        <span id="entryCountBadge" class="px-2 py-0.5 text-xs font-semibold bg-indigo-100 text-indigo-700 rounded-full">0</span>
+                    </button>
+                </div>
+
+                <button onclick="copyFormLink()" class="w-full sm:w-auto px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                    </svg>
+                    <span>ફોર્મની લિંક કોપી કરો</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- મુખ્ય કન્ટેન્ટ એરિયા -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+        
+        <!-- ટોસ્ટ મેસેજ બોક્સ -->
+        <div id="toastBox" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+            <div id="toastContent" class="p-4 rounded-xl shadow-lg border flex items-start gap-3 bg-white border-slate-200">
+                <div id="toastIcon" class="shrink-0 mt-0.5"></div>
+                <div class="flex-1 text-sm font-medium text-slate-800" id="toastMessage"></div>
+            </div>
+        </div>
+
+        <!-- વિભાગ ૧: ફોર્મ -->
+        <section id="formSection" class="block">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="px-5 py-4 sm:px-7 sm:py-5 bg-slate-50/70 border-b border-slate-200">
+                    <h2 class="text-base sm:text-lg font-semibold text-slate-800">કાર્યક્રમની વિગતો દાખલ કરો</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">લાલ ફૂદડી (<span class="text-rose-500 font-bold">*</span>) વાળી વિગતો ભરવી ફરજિયાત છે.</p>
+                </div>
+
+                <form id="programForm" class="p-5 sm:p-7 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="teacherName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                શિક્ષકનું પૂરું નામ <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="teacherName" required placeholder="દા.ત. રાજેશભાઈ પટેલ"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="mobileNumber" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                મોબાઇલ નંબર / WhatsApp નંબર <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" maxlength="10" placeholder="10 અંકનો મોબાઇલ નંબર"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="standardDivision" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                ધોરણ / વિભાગ <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="standardDivision" required
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                                <option value="" disabled selected>ધોરણ / વિભાગ પસંદ કરો</option>
+                                <option value="બાલમંદિર / KG">બાલમંદિર / KG</option>
+                                <option value="ધોરણ 1 થી 5">ધોરણ 1 થી 5</option>
+                                <option value="ધોરણ 6 થી 8">ધોરણ 6 થી 8</option>
+                                <option value="ધોરણ 9 - 10">ધોરણ 9 - 10</option>
+                                <option value="ધોરણ 11-12 સાયન્સ">ધોરણ 11-12 સાયન્સ</option>
+                                <option value="ધોરણ 11-12 કોમર્સ / આર્ટ્સ">ધોરણ 11-12 કોમર્સ / આર્ટ્સ</option>
+                                <option value="મિક્સ / તમામ ધોરણ">મિક્સ / તમામ ધોરણ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="programType" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                પ્રોગ્રામનો પ્રકાર <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="programType" required
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                                <option value="" disabled selected>પ્રોગ્રામનો પ્રકાર પસંદ કરો</option>
+                                <option value="ડાન્સ / નૃત્ય">ડાન્સ / નૃત્ય</option>
+                                <option value="નાટક / ડ્રામા">નાટક / ડ્રામા</option>
+                                <option value="ગીત / સંગીત">ગીત / સંગીત</option>
+                                <option value="વક્તવ્ય / સ્પીચ">વક્તવ્ય / સ્પીચ</option>
+                                <option value="યોગા / પિરામિડ">યોગા / પિરામિડ</option>
+                                <option value="અન્ય">અન્ય</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="programTitle" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            પ્રોગ્રામનું નામ / થીમ <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="programTitle" required placeholder="દા.ત. દેશભક્તિ નૃત્ય, બેટી બચાવો નાટક, સ્વાગત ગીત વગેરે"
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                    </div>
+
+                    <!-- ગીત અને ઓડિયો લિંક બોક્સ -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-4">
+                        <div class="flex items-center gap-2 text-slate-800 font-semibold text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                            <span>ગીત અને ઓડિયોની વિગત</span>
+                        </div>
+
+                        <div>
+                            <label for="songName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                ગીતનું નામ / ઓડિયો વિગત
+                            </label>
+                            <input type="text" id="songName" placeholder="દા.ત. તેરી મિટ્ટી - કેસરી મૂવી (અથવા સ્પીચ/માઈક માત્ર)"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="songLink" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                ગીતની લિંક (YouTube / Google Drive Link) <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="url" id="songLink" required placeholder="https://youtu.be/... અથવા https://drive.google.com/..."
+                                    class="flex-1 px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                                <button type="button" onclick="checkSongLink()"
+                                    class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-medium text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                    <span>લિંક ચેક કરો</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="durationMinutes" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                પ્રોગ્રામનો અંદાજિત સમય (મિનિટમાં) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" id="durationMinutes" required min="1" max="60" placeholder="દા.ત. 4 અથવા 5"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="studentCount" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                ભાગ લેનાર વિદ્યાર્થીઓની સંખ્યા <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" id="studentCount" required min="1" max="200" placeholder="દા.ત. 12"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="studentNames" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            ભાગ લેનાર વિદ્યાર્થીઓના નામ <span class="text-slate-400 font-normal">(વૈકલ્પિક)</span>
+                        </label>
+                        <textarea id="studentNames" rows="3" placeholder="વિદ્યાર્થીઓના નામ અલ્પવિરામ (,) થી અલગ કરીને અથવા નવી લાઇનમાં લખો..."
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="stageRequirements" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            સ્ટેજ / પ્રોપ્સ / માઈકની જરૂરિયાત <span class="text-slate-400 font-normal">(વૈકલ્પિક)</span>
+                        </label>
+                        <textarea id="stageRequirements" rows="2" placeholder="દા.ત. 2 કોર્ડલેસ માઈક, 4 ખુરશી, 1 ટેબલ, લાઇટિંગ વગેરે..."
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" id="submitBtn"
+                            class="w-full py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-base rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>પ્રોગ્રામની વિગત સબમિટ કરો</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="successCard" class="hidden mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-3">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-emerald-900">આપનો પ્રોગ્રામ સફળતાપૂર્વક નોંધાઈ ગયો છે!</h3>
+                <p class="text-sm text-emerald-700 max-w-md mx-auto">સંતકૃપા વિદ્યાલય વાર્ષિક ઉત્સવ સમિતિને આપની વિગતો અને ગીતની લિંક મળી ગઈ છે.</p>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button onclick="resetFormForNewEntry()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                        + બીજો પ્રોગ્રામ ઉમેરો
+                    </button>
+                    <button onclick="switchTab('admin')" class="px-5 py-2.5 bg-white hover:bg-emerald-100/50 text-emerald-800 border border-emerald-300 text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                        બધી એન્ટ્રીઓ જુઓ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- વિભાગ ૨: Admin વ્યુ -->
+        <section id="adminSection" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-800">નોંધાયેલા કાર્યક્રમોની યાદી</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        કુલ પ્રોગ્રામ: <span id="totalProgramsStat" class="font-semibold text-slate-800">0</span> | 
+                        કુલ સમય: <span id="totalDurationStat" class="font-semibold text-slate-800">0</span> મિનિટ | 
+                        કુલ વિદ્યાર્થીઓ: <span id="totalStudentsStat" class="font-semibold text-slate-800">0</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="copyWhatsAppSummary()"
+                        class="flex-1 sm:flex-initial px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>WhatsApp પર શેર કરો</span>
+                    </button>
+
+                    <button onclick="downloadCSV()"
+                        class="flex-1 sm:flex-initial px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+                        <span>Download Excel / CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="entriesLoading" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+                ડેટા લોડ થઈ રહ્યો છે... કૃપા કરીને રાહ જુઓ.
+            </div>
+
+            <div id="entriesEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+                <p class="text-slate-600 font-medium">હજુ સુધી કોઈ પ્રોગ્રામની નોંધણી થઈ નથી.</p>
+                <p class="text-xs text-slate-400">શિક્ષકો ફોર્મ ભરશે કે તરત જ અહીં દેખાશે.</p>
+            </div>
+
+            <div id="entriesContainer" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
+            © 2026 સંતકૃપા વિદ્યાલય - વાર્ષિક ઉત્સવ આયોજન સમિતિ
+        </div>
+    </footer>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6vB24Aq5w9ZZvEX9vgITpWKe3_VJAozJDjEQxRbd5pAi1CWn1n64YIt2IByzW07FtEw/exec";
+
+        let allEntries = [];
+
+        window.showToast = function(message, type = 'info') {
+            const toastBox = document.getElementById('toastBox');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastContent = document.getElementById('toastContent');
+
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastContent.className = 'p-4 rounded-xl shadow-lg border flex items-start gap-3 bg-emerald-50 border-emerald-200 text-emerald-900';
+                toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+            } else if (type === 'error') {
+                toastContent.className = 'p-4 rounded-xl shadow-lg border flex items-start gap-3 bg-rose-50 border-rose-200 text-rose-900';
+                toastIcon.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            } else {
+                toastContent.className = 'p-4 rounded-xl shadow-lg border flex items-start gap-3 bg-white border-slate-200 text-slate-800';
+                toastIcon.innerHTML = `<svg class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        };
+
+        window.switchTab = function(tabName) {
+            const formSection = document.getElementById('formSection');
+            const adminSection = document.getElementById('adminSection');
+            const tabFormBtn = document.getElementById('tabFormBtn');
+            const tabAdminBtn = document.getElementById('tabAdminBtn');
+
+            if (tabName === 'form') {
+                formSection.classList.remove('hidden');
+                adminSection.classList.add('hidden');
+                tabFormBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg bg-white text-indigo-700 shadow-xs transition-all cursor-pointer';
+                tabAdminBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+            } else {
+                formSection.classList.add('hidden');
+                adminSection.classList.remove('hidden');
+                tabAdminBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg bg-white text-indigo-700 shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+                tabFormBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                loadEntriesFromSheet();
+            }
+        };
+
+        window.checkSongLink = function() {
+            const urlInput = document.getElementById('songLink').value.trim();
+            if (!urlInput) {
+                showToast('કૃપા કરીને પહેલા ગીતની લિંક પેસ્ટ કરો.', 'error');
+                document.getElementById('songLink').focus();
+                return;
+            }
+            try {
+                const validUrl = new URL(urlInput);
+                window.open(validUrl.href, '_blank', 'noopener,noreferrer');
+            } catch (e) {
+                showToast('આ લિંક યોગ્ય નથી. કૃપા કરીને http:// અથવા https:// સાથેની પૂરી લિંક મૂકો.', 'error');
+            }
+        };
+
+        window.copyFormLink = function() {
+            const currentUrl = window.location.href;
+            copyTextToClipboard(currentUrl, 'ફોર્મની લિંક કોપી થઈ ગઈ છે! હવે તમે શિક્ષકોને WhatsApp પર મોકલી શકો છો.');
+        };
+
+        function copyTextToClipboard(text, successMsg) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('કોપી કરવામાં મુશ્કેલી આવી.', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        window.resetFormForNewEntry = function() {
+            document.getElementById('programForm').reset();
+            document.getElementById('programForm').parentElement.classList.remove('hidden');
+            document.getElementById('successCard').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        async function loadEntriesFromSheet() {
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await res.json();
+                if (data.status === "success") {
+                    allEntries = (data.entries || []).reverse();
+                    renderEntries();
+                }
+            } catch (err) {
+                console.error("Sheet load error:", err);
+                document.getElementById('entriesLoading').textContent = 'Google Sheet માંથી ડેટા લાવવામાં મુશ્કેલી આવી.';
+            }
+        }
+
+        function renderEntries() {
+            const loadingEl = document.getElementById('entriesLoading');
+            const emptyEl = document.getElementById('entriesEmpty');
+            const containerEl = document.getElementById('entriesContainer');
+            const badgeEl = document.getElementById('entryCountBadge');
+
+            loadingEl.classList.add('hidden');
+            badgeEl.textContent = allEntries.length;
+
+            let totalDuration = 0;
+            let totalStudents = 0;
+            allEntries.forEach(item => {
+                totalDuration += Number(item.durationMinutes) || 0;
+                totalStudents += Number(item.studentCount) || 0;
+            });
+
+            document.getElementById('totalProgramsStat').textContent = allEntries.length;
+            document.getElementById('totalDurationStat').textContent = totalDuration;
+            document.getElementById('totalStudentsStat').textContent = totalStudents;
+
+            if (allEntries.length === 0) {
+                emptyEl.classList.remove('hidden');
+                containerEl.innerHTML = '';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            containerEl.innerHTML = allEntries.map((item, index) => {
+                const serialNo = allEntries.length - index;
+                const safeSongLink = escapeHtml(item.songLink || '#');
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:border-indigo-200 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 text-xs font-bold bg-slate-100 text-slate-700 rounded-md">#${serialNo}</span>
+                                <span class="px-2.5 py-0.5 text-xs font-semibold bg-indigo-50 text-indigo-700 rounded-md">${escapeHtml(item.programType || '')}</span>
+                                <span class="px-2.5 py-0.5 text-xs font-medium bg-amber-50 text-amber-800 rounded-md">${escapeHtml(item.standardDivision || '')}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-2">${escapeHtml(item.programTitle || 'પ્રોગ્રામ')}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                શિક્ષક: <span class="font-semibold text-slate-800">${escapeHtml(item.teacherName || '')}</span>
+                                (<a href="tel:${escapeHtml(item.mobileNumber || '')}" class="text-indigo-600 hover:underline">${escapeHtml(item.mobileNumber || '')}</a>)
+                            </p>
+                        </div>
+                        <a href="${safeSongLink}" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center gap-1.5 shadow-xs shrink-0">
+                            <span>ગીત ખોલો / સાંભળો</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3.5 text-xs sm:text-sm">
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <span class="text-slate-500 block text-xs">ગીત / ઓડિયો વિગત:</span>
+                            <span class="font-medium text-slate-800">${escapeHtml(item.songName || '-')}</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <span class="text-slate-500 block text-xs">સમય અને વિદ્યાર્થી સંખ્યા:</span>
+                            <span class="font-medium text-slate-800">${escapeHtml(String(item.durationMinutes || 0))} મિનિટ | ${escapeHtml(String(item.studentCount || 0))} વિદ્યાર્થીઓ</span>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <span class="text-slate-500 block text-xs">સ્ટેજ / માઈક જરૂરિયાત:</span>
+                            <span class="font-medium text-slate-800">${escapeHtml(item.stageRequirements || 'કોઈ ખાસ જરૂરિયાત નથી')}</span>
+                        </div>
+                    </div>
+                    ${item.studentNames ? `<div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600"><span class="font-semibold text-slate-700">ભાગ લેનાર વિદ્યાર્થીઓ:</span> ${escapeHtml(item.studentNames)}</div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        document.getElementById('programForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Google Sheet માં સેવ થઈ રહ્યું છે...</span>`;
+
+            const formData = {
+                teacherName: document.getElementById('teacherName').value.trim(),
+                mobileNumber: document.getElementById('mobileNumber').value.trim(),
+                standardDivision: document.getElementById('standardDivision').value,
+                programType: document.getElementById('programType').value,
+                programTitle: document.getElementById('programTitle').value.trim(),
+                songName: document.getElementById('songName').value.trim(),
+                songLink: document.getElementById('songLink').value.trim(),
+                durationMinutes: Number(document.getElementById('durationMinutes').value),
+                studentCount: Number(document.getElementById('studentCount').value),
+                studentNames: document.getElementById('studentNames').value.trim(),
+                stageRequirements: document.getElementById('stageRequirements').value.trim()
+            };
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData)
+                });
+
+                showToast('પ્રોગ્રામની વિગત Google Sheet માં સેવ થઈ ગઈ!', 'success');
+                document.getElementById('programForm').parentElement.classList.add('hidden');
+                document.getElementById('successCard').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                console.error("Submit error:", error);
+                showToast('ડેટા સેવ કરવામાં ભૂલ આવી.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        });
+
+        window.downloadCSV = function() {
+            if (allEntries.length === 0) {
+                showToast('ડાઉનલોડ કરવા માટે કોઈ એન્ટ્રી નથી.', 'error');
+                return;
+            }
+            const headers = ['ક્રમ', 'શિક્ષકનું નામ', 'મોબાઇલ નંબર', 'ધોરણ / વિભાગ', 'પ્રોગ્રામનો પ્રકાર', 'પ્રોગ્રામનું નામ', 'ગીતનું નામ', 'ગીતની લિંક', 'સમય (મિનિટ)', 'વિદ્યાર્થી સંખ્યા', 'વિદ્યાર્થીઓના નામ', 'સ્ટેજ જરૂરિયાત'];
+            const rows = allEntries.map((item, idx) => [
+                allEntries.length - idx, item.teacherName, item.mobileNumber, item.standardDivision,
+                item.programType, item.programTitle, item.songName, item.songLink,
+                item.durationMinutes, item.studentCount, item.studentNames, item.stageRequirements
+            ]);
+            const csvContent = [headers.map(escapeCSV).join(','), ...rows.map(r => r.map(escapeCSV).join(','))].join('\n');
+            const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Santkrupa_Annual_Function_Programs.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CSV ફાઇલ ડાઉનલોડ થઈ ગઈ છે!', 'success');
+        };
+
+        function escapeCSV(value) {
+            return `"${String(value || '').replace(/"/g, '""')}"`;
+        }
+
+        window.copyWhatsAppSummary = function() {
+            if (allEntries.length === 0) {
+                showToast('શેર કરવા માટે કોઈ એન્ટ્રી નથી.', 'error');
+                return;
+            }
+            let summary = `*સંતકૃપા વિદ્યાલય - વાર્ષિક ઉત્સવ કાર્યક્રમ યાદી*\nકુલ પ્રોગ્રામ: ${allEntries.length}\n--------------------------------\n\n`;
+            allEntries.forEach((item, idx) => {
+                const num = allEntries.length - idx;
+                summary += `*${num}. ${item.programTitle}* (${item.programType})\n• શિક્ષક: ${item.teacherName} (${item.standardDivision})\n• સમય: ${item.durationMinutes} મિનિટ | વિદ્યાર્થીઓ: ${item.studentCount}\n• ગીત: ${item.songName || '-'}\n• ગીત લિંક: ${item.songLink}\n\n`;
+            });
+            copyTextToClipboard(summary, 'યાદી કોપી થઈ ગઈ છે!');
+        };
+
+        window.addEventListener('DOMContentLoaded', loadEntriesFromSheet);
+    </script>
+</body>
+</html>
