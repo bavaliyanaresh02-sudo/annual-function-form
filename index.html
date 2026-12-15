@@ -64,8 +64,7 @@
                         📝 ફોર્મ ભરો
                     </button>
                     <button id="tabAdminBtn" onclick="switchTab('admin')" class="flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                        <span>📋 સબમિટ થયેલ એન્ટ્રીઓ જુઓ (Admin)</span>
-                        <span id="entryCountBadge" class="px-2 py-0.5 text-xs font-semibold bg-indigo-100 text-indigo-700 rounded-full">0</span>
+                        <span>🔒 સબમિટ થયેલ એન્ટ્રીઓ જુઓ (Admin)</span>
                     </button>
                 </div>
 
@@ -253,48 +252,114 @@
                     <button onclick="resetFormForNewEntry()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl transition-colors cursor-pointer">
                         + બીજો પ્રોગ્રામ ઉમેરો
                     </button>
-                    <button onclick="switchTab('admin')" class="px-5 py-2.5 bg-white hover:bg-emerald-100/50 text-emerald-800 border border-emerald-300 text-sm font-medium rounded-xl transition-colors cursor-pointer">
-                        બધી એન્ટ્રીઓ જુઓ
-                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- વિભાગ ૨: Admin વ્યુ -->
+        <!-- વિભાગ ૨: Admin લોગિન અને વ્યુ -->
         <section id="adminSection" class="hidden space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-800">નોંધાયેલા કાર્યક્રમોની યાદી</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        કુલ પ્રોગ્રામ: <span id="totalProgramsStat" class="font-semibold text-slate-800">0</span> | 
-                        કુલ સમય: <span id="totalDurationStat" class="font-semibold text-slate-800">0</span> મિનિટ | 
-                        કુલ વિદ્યાર્થીઓ: <span id="totalStudentsStat" class="font-semibold text-slate-800">0</span>
-                    </p>
+            
+            <!-- Admin પાસવર્ડ બોક્સ (ફક્ત Admin માટે) -->
+            <div id="adminLoginCard" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-5">
+                <div class="text-center space-y-1.5">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900">Admin લોગિન</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">નોંધાયેલા પ્રોગ્રામની વિગતો જોવા માટે પાસવર્ડ દાખલ કરો.</p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="copyWhatsAppSummary()"
-                        class="flex-1 sm:flex-initial px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
-                        <span>WhatsApp પર શેર કરો</span>
-                    </button>
+                <form id="adminLoginForm" class="space-y-4">
+                    <div>
+                        <label for="adminPasswordInput" class="block text-sm font-medium text-slate-700 mb-1.5">પાસવર્ડ</label>
+                        <input type="password" id="adminPasswordInput" required placeholder="પાસવર્ડ લખો..."
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                    </div>
 
-                    <button onclick="downloadCSV()"
-                        class="flex-1 sm:flex-initial px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
-                        <span>Download Excel / CSV</span>
+                    <button type="submit"
+                        class="w-full py-2.5 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors cursor-pointer">
+                        પ્રવેશ કરો
+                    </button>
+                </form>
+
+                <!-- નવો પાસવર્ડ સેટ કરવાનું ફોર્મ (છુપાયેલું - ફક્ત રિકવરી કી નાખવાથી ખુલશે) -->
+                <div id="resetPasswordBox" class="hidden pt-4 border-t border-slate-100 space-y-3">
+                    <p class="text-xs font-semibold text-emerald-700">રિકવરી કી માન્ય થઈ છે. હવે નવો Admin પાસવર્ડ સેટ કરો:</p>
+                    <input type="password" id="newAdminPassword" placeholder="નવો પાસવર્ડ લખો..."
+                        class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                    <button type="button" onclick="saveNewAdminPassword()"
+                        class="w-full py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer">
+                        નવો પાસવર્ડ સેવ કરો અને ખોલો
                     </button>
                 </div>
             </div>
 
-            <div id="entriesLoading" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
-                ડેટા લોડ થઈ રહ્યો છે... કૃપા કરીને રાહ જુઓ.
-            </div>
+            <!-- Admin ડેટા ડેશબોર્ડ (પાસવર્ડ સાચો પડ્યા પછી જ દેખાશે) -->
+            <div id="adminDashboard" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800">નોંધાયેલા કાર્યક્રમોની યાદી</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            કુલ પ્રોગ્રામ: <span id="totalProgramsStat" class="font-semibold text-slate-800">0</span> | 
+                            કુલ સમય: <span id="totalDurationStat" class="font-semibold text-slate-800">0</span> મિનિટ | 
+                            કુલ વિદ્યાર્થીઓ: <span id="totalStudentsStat" class="font-semibold text-slate-800">0</span>
+                        </p>
+                    </div>
 
-            <div id="entriesEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-                <p class="text-slate-600 font-medium">હજુ સુધી કોઈ પ્રોગ્રામની નોંધણી થઈ નથી.</p>
-                <p class="text-xs text-slate-400">શિક્ષકો ફોર્મ ભરશે કે તરત જ અહીં દેખાશે.</p>
-            </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="copyWhatsAppSummary()"
+                            class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                            WhatsApp શેર
+                        </button>
 
-            <div id="entriesContainer" class="space-y-4"></div>
+                        <button onclick="downloadCSV()"
+                            class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors shadow-xs cursor-pointer">
+                            Excel / CSV
+                        </button>
+
+                        <button onclick="toggleChangePassModal()"
+                            class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                            પાસવર્ડ બદલો
+                        </button>
+
+                        <button onclick="logoutAdmin()"
+                            class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-medium rounded-xl transition-colors cursor-pointer">
+                            લોક કરો
+                        </button>
+                    </div>
+                </div>
+
+                <!-- અંદરથી પાસવર્ડ બદલવાનું બોક્સ -->
+                <div id="inlineChangePassBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 sm:p-5 shadow-xs">
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <input type="password" id="dashboardNewPass" placeholder="નવો Admin પાસવર્ડ લખો..."
+                            class="w-full sm:flex-1 px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-indigo-500">
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="updatePasswordFromDashboard()"
+                                class="flex-1 sm:flex-initial px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl cursor-pointer">
+                                સેવ કરો
+                            </button>
+                            <button type="button" onclick="toggleChangePassModal()"
+                                class="flex-1 sm:flex-initial px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-xl cursor-pointer">
+                                રદ કરો
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="entriesLoading" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+                    ડેટા લોડ થઈ રહ્યો છે... કૃપા કરીને રાહ જુઓ.
+                </div>
+
+                <div id="entriesEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+                    <p class="text-slate-600 font-medium">હજુ સુધી કોઈ પ્રોગ્રામની નોંધણી થઈ નથી.</p>
+                    <p class="text-xs text-slate-400">શિક્ષકો ફોર્મ ભરશે કે તરત જ અહીં દેખાશે.</p>
+                </div>
+
+                <div id="entriesContainer" class="space-y-4"></div>
+            </div>
         </section>
 
     </main>
@@ -307,8 +372,19 @@
 
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6vB24Aq5w9ZZvEX9vgITpWKe3_VJAozJDjEQxRbd5pAi1CWn1n64YIt2IByzW07FtEw/exec";
+        const RECOVERY_KEY = "9725522244";
+        const DEFAULT_PASS = "admin123";
 
         let allEntries = [];
+        let isAdminUnlocked = false;
+
+        function getStoredPassword() {
+            return localStorage.getItem("sk_admin_pass") || DEFAULT_PASS;
+        }
+
+        function setStoredPassword(newPass) {
+            localStorage.setItem("sk_admin_pass", newPass);
+        }
 
         window.showToast = function(message, type = 'info') {
             const toastBox = document.getElementById('toastBox');
@@ -351,9 +427,89 @@
                 adminSection.classList.remove('hidden');
                 tabAdminBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg bg-white text-indigo-700 shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
                 tabFormBtn.className = 'flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-                loadEntriesFromSheet();
+                
+                if (isAdminUnlocked) {
+                    showAdminDashboard();
+                } else {
+                    document.getElementById('adminLoginCard').classList.remove('hidden');
+                    document.getElementById('adminDashboard').classList.add('hidden');
+                    document.getElementById('resetPasswordBox').classList.add('hidden');
+                    document.getElementById('adminPasswordInput').value = '';
+                }
             }
         };
+
+        // Admin લોગિન હેન્ડલર
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entered = document.getElementById('adminPasswordInput').value.trim();
+            
+            if (entered === RECOVERY_KEY) {
+                document.getElementById('resetPasswordBox').classList.remove('hidden');
+                document.getElementById('newAdminPassword').focus();
+                showToast('નવો પાસવર્ડ સેટ કરવા માટે નીચે નવો પાસવર્ડ લખો.', 'info');
+                return;
+            }
+
+            if (entered === getStoredPassword()) {
+                isAdminUnlocked = true;
+                showAdminDashboard();
+                showToast('Admin વિભાગ ખુલી ગયો છે.', 'success');
+            } else {
+                showToast('ખોટો પાસવર્ડ! કૃપા કરીને ફરી પ્રયાસ કરો.', 'error');
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        });
+
+        // રિકવરી કી દ્વારા નવો પાસવર્ડ સેવ કરવો
+        window.saveNewAdminPassword = function() {
+            const newPass = document.getElementById('newAdminPassword').value.trim();
+            if (newPass.length < 4) {
+                showToast('પાસવર્ડ ઓછામાં ઓછા 4 અક્ષરનો રાખો.', 'error');
+                return;
+            }
+            setStoredPassword(newPass);
+            document.getElementById('newAdminPassword').value = '';
+            document.getElementById('resetPasswordBox').classList.add('hidden');
+            isAdminUnlocked = true;
+            showAdminDashboard();
+            showToast('નવો પાસવર્ડ સેવ થઈ ગયો છે!', 'success');
+        };
+
+        window.toggleChangePassModal = function() {
+            const box = document.getElementById('inlineChangePassBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('dashboardNewPass').focus();
+            }
+        };
+
+        window.updatePasswordFromDashboard = function() {
+            const newPass = document.getElementById('dashboardNewPass').value.trim();
+            if (newPass.length < 4) {
+                showToast('પાસવર્ડ ઓછામાં ઓછા 4 અક્ષરનો રાખો.', 'error');
+                return;
+            }
+            setStoredPassword(newPass);
+            document.getElementById('dashboardNewPass').value = '';
+            document.getElementById('inlineChangePassBox').classList.add('hidden');
+            showToast('Admin પાસવર્ડ બદલાઈ ગયો છે!', 'success');
+        };
+
+        window.logoutAdmin = function() {
+            isAdminUnlocked = false;
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminLoginCard').classList.remove('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('resetPasswordBox').classList.add('hidden');
+            showToast('Admin વિભાગ લોક કરી દેવામાં આવ્યો છે.', 'info');
+        };
+
+        function showAdminDashboard() {
+            document.getElementById('adminLoginCard').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            loadEntriesFromSheet();
+        }
 
         window.checkSongLink = function() {
             const urlInput = document.getElementById('songLink').value.trim();
@@ -400,6 +556,11 @@
         };
 
         async function loadEntriesFromSheet() {
+            if (!isAdminUnlocked) return;
+            document.getElementById('entriesLoading').classList.remove('hidden');
+            document.getElementById('entriesEmpty').classList.add('hidden');
+            document.getElementById('entriesContainer').innerHTML = '';
+
             try {
                 const res = await fetch(GOOGLE_SCRIPT_URL);
                 const data = await res.json();
@@ -419,10 +580,8 @@
             const loadingEl = document.getElementById('entriesLoading');
             const emptyEl = document.getElementById('entriesEmpty');
             const containerEl = document.getElementById('entriesContainer');
-            const badgeEl = document.getElementById('entryCountBadge');
 
             loadingEl.classList.add('hidden');
-            badgeEl.textContent = allEntries.length;
 
             let totalDuration = 0;
             let totalStudents = 0;
@@ -576,8 +735,6 @@
             });
             copyTextToClipboard(summary, 'યાદી કોપી થઈ ગઈ છે!');
         };
-
-        window.addEventListener('DOMContentLoaded', loadEntriesFromSheet);
     </script>
 </body>
 </html>
